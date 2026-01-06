@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroMed-X | MRU Project</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root { --primary: #007bff; --dark: #0a192f; --light: #f4f7f6; --accent: #00d2d3; --mru-blue: #1a237e; }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--light); color: #333; line-height: 1.6; }
+
+        /* COLLEGE HEADER (Dual Logo) */
+        .college-header { 
+            background: white; 
+            padding: 15px 3%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            border-bottom: 4px solid var(--mru-blue);
+            width: 100%;
+        }
+        
+        .college-logo { height: 85px; width: auto; }
+        
+        .header-text { 
+            text-align: center; 
+            flex-grow: 1; 
+            padding: 0 15px;
+        }
+
+        .header-text h1 { font-family: 'Cinzel', serif; color: var(--mru-blue); font-size: 1.8rem; margin-bottom: 5px; text-transform: uppercase; line-height: 1.2; }
+        .header-text h2 { font-size: 0.9rem; color: #555; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .header-text h3 { font-size: 0.8rem; color: #777; font-weight: 400; margin-top: 5px; }
+
+        /* NAV */
+        nav { background: rgba(255, 255, 255, 0.98); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .logo { font-size: 24px; font-weight: 700; color: var(--primary); }
+        .logo span { color: var(--dark); }
+        .nav-links { display: flex; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--dark); margin-left: 30px; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .menu-toggle { display: none; font-size: 28px; color: var(--dark); cursor: pointer; }
+
+        /* HERO */
+        header { height: 80vh; background: linear-gradient(rgba(10, 25, 47, 0.85), rgba(10, 25, 47, 0.85)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); background-size: cover; background-position: center; background-attachment: fixed; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; padding: 20px; }
+        header h1 { font-size: 3rem; margin-bottom: 20px; animation: fadeInDown 1s ease; }
+        .btn { padding: 15px 40px; background: var(--primary); color: white; border: none; border-radius: 50px; font-size: 1.1rem; cursor: pointer; text-decoration: none; transition: 0.3s; box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4); }
+        .btn:hover { transform: translateY(-3px); background: #0056b3; }
+
+        /* FEATURES */
+        .features { padding: 80px 10%; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        .card { background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: 0.3s; flex: 1 1 300px; }
+        .card:hover { transform: translateY(-10px); }
+        .card i { font-size: 40px; color: var(--primary); margin-bottom: 20px; }
+
+        /* PREDICTION */
+        .prediction-section { background: white; padding: 80px 20px; text-align: center; }
+        .form-container { max-width: 600px; margin: 40px auto; background: #f8f9fa; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: relative; overflow: hidden; }
+        .form-container::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+        .input-group { display: flex; flex-direction: column; text-align: left; margin-bottom: 20px; }
+        label { font-weight: 600; margin-bottom: 8px; color: #555; }
+        input { padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px; transition: 0.3s; }
+        input:focus { border-color: var(--primary); outline: none; }
+        #result-container { display: none; margin-top: 30px; padding: 20px; border-radius: 10px; font-weight: bold; font-size: 1.2rem; color: white; animation: popIn 0.5s ease; }
+
+        /* TEAM */
+        .team-section { padding: 80px 10%; background-color: var(--light); text-align: center; }
+        .team-section h2 { margin-bottom: 10px; color: var(--dark); font-size: 2rem; }
+        .team-section .batch { color: var(--primary); font-weight: 700; margin-bottom: 40px; display: block; }
+        .guide-box { background: white; max-width: 600px; margin: 0 auto 50px auto; padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-left: 5px solid var(--accent); }
+        .guide-box h3 { color: var(--dark); font-size: 1.4rem; margin-top: 5px; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .student-card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; border-top: 3px solid var(--primary); }
+        .student-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .student-card i { font-size: 30px; color: #ccc; margin-bottom: 15px; }
+        .student-card h4 { color: var(--dark); margin-bottom: 5px; font-size: 1.1rem; }
+        .student-card p { color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+        footer { background: var(--dark); color: white; text-align: center; padding: 20px; margin-top: 0; }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            /* Header adjustments */
+            .college-header { flex-direction: column; gap: 10px; padding: 15px; }
+            
+            /* Logo Logic: Keep left logo, Hide right logo */
+            .college-logo { height: 70px; }
+            .college-logo.right { display: none; } /* HIDES RIGHT LOGO ON MOBILE */
+
+            .header-text h1 { font-size: 1.2rem; }
+            .header-text h2 { font-size: 0.7rem; }
+            
+            header h1 { font-size: 2rem; }
+            
+            /* Navbar Mobile */
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: absolute; top: 70px; right: 0; width: 100%;
+                background: white; flex-direction: column; align-items: center;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1); display: none; padding: 20px 0;
+            }
+            .nav-links.active { display: flex; }
+            .nav-links a { margin: 15px 0; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="college-header">
+        <img src="https://www.highereducationdigest.com/wp-content/uploads/2022/05/480_-800-MRU-Logo-1.jpg" alt="MRU Logo" class="college-logo">
+        
+        <div class="header-text">
+            <h1>MALLA REDDY UNIVERSITY</h1>
+            <h2>Department of Computer Science & Engineering</h2>
+            <h3>B.TECH – IV YR – II SEM</h3>
+        </div>
+
+        <img src="https://www.highereducationdigest.com/wp-content/uploads/2022/05/480_-800-MRU-Logo-1.jpg" alt="MRU Logo" class="college-logo right">
+    </div>
+
+    <nav>
+        <div class="logo">NeuroMed-<span>X</span></div>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        <div class="nav-links" id="navLinks">
+            <a href="#" onclick="toggleMenu()">Home</a>
+            <a href="#about" onclick="toggleMenu()">About</a>
+            <a href="#team" onclick="toggleMenu()">Team</a>
+            <a href="#predict" style="color: var(--primary);" onclick="toggleMenu()">Diagnose</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>AI-Powered Health Defense</h1>
+        <p style="color:white; opacity:0.9; margin-bottom:30px;">Predict disease risks instantly using advanced Neural Networks.</p>
+        <a href="#predict" class="btn">Start Diagnosis Now</a>
+    </header>
+
+    <section class="features" id="about">
+        <div class="card"><i class="fas fa-brain"></i><h3>Deep Learning</h3><p>Unified framework detecting multiple diseases.</p></div>
+        <div class="card"><i class="fas fa-bolt"></i><h3>Instant Results</h3><p>Real-time analysis without page reloads.</p></div>
+        <div class="card"><i class="fas fa-user-shield"></i><h3>Preventive Care</h3><p>Early detection for Diabetes and Heart Disease.</p></div>
+    </section>
+
+    <section class="prediction-section" id="predict">
+        <h2>Patient Diagnosis Interface</h2>
+        <p>Enter clinical parameters below to analyze risk.</p>
+        <div class="form-container">
+            <form id="health-form" onsubmit="predictRisk(event)">
+                <div class="input-group">
+                    <label>Glucose Level (mg/dL)</label>
+                    <input type="number" step="any" name="glucose" placeholder="e.g. 95" required>
+                </div>
+                <div class="input-group">
+                    <label>Blood Pressure (mmHg)</label>
+                    <input type="number" step="any" name="bp" placeholder="e.g. 120" required>
+                </div>
+                <div class="input-group">
+                    <label>Body Temperature (°F)</label>
+                    <input type="number" step="any" name="temp" placeholder="e.g. 98.6" required>
+                </div>
+                <div class="input-group">
+                    <label>Heart Rate (bpm)</label>
+                    <input type="number" step="any" name="hr" placeholder="e.g. 72" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Analyze Risk</button>
+            </form>
+            <div id="result-container">
+                <span id="result-text"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section" id="team">
+        <h2>Project Team</h2>
+        <span class="batch">BATCH: B-105</span>
+        <div class="guide-box"><h4>Project Guide</h4><h3>Dr. G. Jose Moses</h3></div>
+        <div class="team-grid">
+            <div class="student-card"><i class="fas fa-user-graduate"></i><h4>POTHU MAHESH</h4><p>2211CS010469</p></div>
+            <div class="student-card"><i class="fas fa-user-graduate"></i><h4>PISIPATI KARTHIKEYA ANIRUDH</h4><p>2211CS010464</p></div>
+            <div class="student-card"><i class="fas fa-user-graduate"></i><h4>SAGARLA ARJUN</h4><p>2211CS010473</p></div>
+            <div class="student-card"><i class="fas fa-user-graduate"></i><h4>SHAIK MUZAMMIL</h4><p>2211CS010532</p></div>
+        </div>
+    </section>
+
+    <footer><p>&copy; 2025 NeuroMed-X Project | Batch B-105 | Malla Reddy University</p></footer>
+
+    <script>
+        window.onbeforeunload = function () { window.scrollTo(0, 0); }
+        function toggleMenu() { document.getElementById("navLinks").classList.toggle("active"); }
+        function predictRisk(event) {
+            event.preventDefault(); 
+            const form = document.getElementById('health-form');
+            const formData = new FormData(form);
+            fetch('/predict', { method: 'POST', body: formData })
+            .then(response => response.json())
+            .then(data => {
+                const resultBox = document.getElementById('result-container');
+                const resultText = document.getElementById('result-text');
+                resultBox.style.display = 'block';
+                resultBox.style.backgroundColor = data.color;
+                resultText.innerText = data.prediction_text;
+                resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            })
+            .catch(error => { console.error('Error:', error); alert("Error connecting to server."); });
+        }
+    </script>
+</body>
+</html>
